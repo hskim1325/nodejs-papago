@@ -1,0 +1,36 @@
+--------------------------------------------------
+docker
+--------------------------------------------------
+apt update
+apt install -y ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+chmod a+r /etc/apt/keyrings/docker.asc
+
+echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu \
+  $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+apt update
+apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+docker --version
+docker compose version
+sudo usermod -aG docker $USER
+
+
+docker pull nginx (docker pull nginx:1.27)
+docker images
+docker run -d --name my-nginx -p 8080:80 nginx
+docker logs my-nginx 
+docker run -d -p 8080:80 -v $(pwd)/html:/usr/share/nginx/html nginx
+docker stats
+
+docker network ls
+docker images
+docker rmi [이미지]
+
+docker logs -f nginx
+docker top nginx
+docker inspect nginx

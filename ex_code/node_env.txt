@@ -1,0 +1,9 @@
+--------------------------------------------------
+nodejs .env - papago
+--------------------------------------------------
+PORT = 3000
+NCP_CLIENT_ID = '0hepb1q78g'
+NCP_CLIENT_SECRET = 'x9h8vL5t6jlhmgNZTvArtIL5MsQaKnR2dsWKpVzg'
+DATABASE_URL = 'postgresql://hskim:navercloud1!@pg-4cm15c.vpc-pub-cdb-kr.ntruss.com:5432/papago'
+
+https://github.com/hskim1325/nodejs-papago
