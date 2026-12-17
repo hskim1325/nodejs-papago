@@ -1,0 +1,15 @@
+--------------------------------------------------
+nodejs SETUP_24
+--------------------------------------------------
+
+curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
+sudo apt install -y nodejs
+node --version
+
+sudo apt update
+sudo npm install -g npm@latest
+
+sudo npm install pm2 -g
+pm2 install pm2-logrotate
+pm2 conf
+pm2 set pm2-logrotate:retain 21
