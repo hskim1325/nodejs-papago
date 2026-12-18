@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>정적 웹 호스팅 샘플 페이지</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    background: #f4f6f8;
+    color: #1f2933;
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, #03c75a, #00a3a3);
+    color: #fff;
+    padding: 56px 24px 64px;
+    text-align: center;
+  }
+  header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+  header h1 { font-size: 32px; margin-bottom: 8px; }
+  header p { opacity: 0.9; }
+  main { max-width: 860px; margin: -32px auto 48px; padding: 0 20px; }
+  .card {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  .card h2 { font-size: 20px; margin-bottom: 14px; }
+  .info-grid { display: grid; grid-template-columns: 140px 1fr; gap: 10px 16px; font-size: 15px; }
+  .info-grid dt { color: #616e7c; }
+  .info-grid dd { font-family: ui-monospace, Menlo, Consolas, monospace; word-break: break-all; }
+  .flow { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .flow .step {
+    flex: 1; min-width: 150px;
+    background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px;
+    padding: 14px; text-align: center; font-size: 14px;
+  }
+  .flow .step strong { display: block; font-size: 15px; margin-bottom: 4px; }
+  .flow .arrow { color: #03c75a; font-size: 22px; font-weight: bold; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border-bottom: 1px solid #e4e7eb; padding: 10px 8px; text-align: left; }
+  th { background: #f9fafb; color: #3e4c59; }
+  ol { padding-left: 20px; }
+  ol li { margin-bottom: 6px; }
+  code {
+    background: #f1f5f9; border-radius: 4px; padding: 1px 6px;
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px;
+  }
+  .demo { text-align: center; }
+  .demo button {
+    background: #03c75a; color: #fff; border: none; border-radius: 8px;
+    padding: 12px 22px; font-size: 15px; cursor: pointer;
+  }
+  .demo button:hover { background: #02b351; }
+  .demo #count { font-size: 40px; font-weight: bold; margin: 12px 0; color: #03c75a; }
+  .demo small { color: #7b8794; }
+  footer { text-align: center; color: #9aa5b1; font-size: 13px; padding-bottom: 40px; }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="badge">Static Website Hosting</span>
+  <h1>🎉 이 페이지는 서버 없이 열렸습니다</h1>
+  <p>웹 서버를 만들지 않고, 스토리지 버킷에 올린 HTML 파일 하나로 보여주는 페이지입니다.</p>
+</header>
+
+<main>
+
+  <section class="card">
+    <h2>📍 지금 이 페이지는 어디서 왔을까?</h2>
+    <dl class="info-grid">
+      <dt>접속 주소</dt>   <dd id="url">-</dd>
+      <dt>호스트</dt>      <dd id="host">-</dd>
+      <dt>프로토콜</dt>    <dd id="protocol">-</dd>
+      <dt>열린 시각</dt>   <dd id="time">-</dd>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2>🔄 정적 웹 호스팅의 동작 흐름</h2>
+    <div class="flow">
+      <div class="step"><strong>① 브라우저</strong>주소로 접속 요청</div>
+      <div class="arrow">→</div>
+      <div class="step"><strong>② 스토리지 버킷</strong>index.html 파일을 찾음</div>
+      <div class="arrow">→</div>
+      <div class="step"><strong>③ 파일 그대로 응답</strong>서버 프로그램 실행 없음</div>
+      <div class="arrow">→</div>
+      <div class="step"><strong>④ 브라우저</strong>HTML·CSS·JS 실행</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>⚖️ 정적 vs 동적 웹사이트</h2>
+    <table>
+      <thead>
+        <tr><th>구분</th><th>정적 (Static)</th><th>동적 (Dynamic)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>필요한 것</td><td>스토리지 버킷 + 파일</td><td>웹 서버 + 애플리케이션 + DB</td></tr>
+        <tr><td>파일 종류</td><td>HTML, CSS, JS, 이미지</td><td>Java, Python, PHP, Node.js 등</td></tr>
+        <tr><td>내용</td><td>모든 사람에게 같은 파일</td><td>사용자·요청마다 다르게 생성</td></tr>
+        <tr><td>비용·관리</td><td>저렴하고 관리할 서버 없음</td><td>서버 운영·패치 필요</td></tr>
+        <tr><td>예시</td><td>포트폴리오, 회사 소개, 문서</td><td>로그인, 게시판, 쇼핑몰</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card demo">
+    <h2>🧪 그런데 JavaScript는 동작해요</h2>
+    <p>정적 호스팅이어도 브라우저에서 실행되는 JavaScript는 문제없이 동작합니다.</p>
+    <div id="count">0</div>
+    <button onclick="document.getElementById('count').textContent = ++clicks">눌러보기</button>
+    <p><small>※ 이 숫자는 브라우저 안에서만 바뀝니다. 새로고침하면 0으로 돌아가요. 저장하려면 서버(동적)가 필요합니다.</small></p>
+  </section>
+
+  <section class="card">
+    <h2>🛠️ 실습 순서 요약</h2>
+    <ol>
+      <li>스토리지 콘솔에서 <strong>버킷 생성</strong></li>
+      <li>이 파일(<code>index.html</code>)을 버킷에 <strong>업로드</strong></li>
+      <li>파일 권한을 <strong>공개</strong>로 설정 (또는 정적 웹사이트 호스팅 설정)</li>
+      <li>객체 URL로 접속해서 이 화면이 뜨는지 확인</li>
+      <li>내용을 수정해서 다시 업로드 → 새로고침하면 바로 반영</li>
+    </ol>
+  </section>
+
+</main>
+
+<footer>
+  Sample page for static website hosting · 자유롭게 수정해서 사용하세요
+</footer>
+
+<script>
+  var clicks = 0;
+  document.getElementById('url').textContent = location.href;
+  document.getElementById('host').textContent = location.host || '(로컬 파일로 열림)';
+  document.getElementById('protocol').textContent = location.protocol;
+  document.getElementById('time').textContent = new Date().toLocaleString('ko-KR');
+</script>
+
+</body>
+</html>
